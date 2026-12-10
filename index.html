@@ -6,92 +6,151 @@
 <title>Decisión Sistémica · Edición especial · Nehemías Ugas</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{background:radial-gradient(circle at 50% 30%,#14307a 0%,#071C4A 70%);color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-  header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;font-size:13px;letter-spacing:.04em}
-  header b{color:#F2B705;text-transform:uppercase;letter-spacing:.16em}
-  header a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);padding:6px 12px;border-radius:4px;font-size:12px}
-  header a:hover{background:#F2B705;color:#071C4A;border-color:#F2B705}
-  main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px}
-  #book{box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  html,body{width:100%;height:100%;overflow:hidden}
+  body{background:radial-gradient(circle at 50% 40%,#14307a 0%,#071C4A 75%);color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column}
+  #area{flex:1;min-height:0;position:relative;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;transition:transform .7s ease}
+  #book{box-shadow:none}
   .page{background:#fff;overflow:hidden}
+  .page[data-density="hard"]{box-shadow:0 0 0 1px rgba(242,183,5,.35)}
   .page img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-  footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 12px 14px;font-size:14px}
-  footer button{background:#F2B705;color:#071C4A;border:0;border-radius:4px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer}
-  footer button:hover{background:#ffd34d}
-  footer button:disabled{opacity:.4;cursor:default}
-  #info{min-width:120px;text-align:center}
-  .hint{font-size:12px;color:#b9c6e6;text-align:center;padding-bottom:8px}
+  #bar{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:rgba(4,16,48,.7);font-size:13px}
+  #bar .who{flex:1;color:#F2B705;font-weight:700;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bar .who span{color:#c9d4ef;font-weight:500;letter-spacing:0}
+  #bar .nav{display:flex;align-items:center;gap:10px}
+  #bar .nav button{background:#F2B705;color:#071C4A;border:0;border-radius:4px;padding:5px 14px;font-weight:700;font-size:14px;cursor:pointer;line-height:1.2}
+  #bar .nav button:hover{background:#ffd34d}
+  #bar .nav button:disabled{opacity:.35;cursor:default}
+  #info{min-width:110px;text-align:center;font-size:13px}
+  #bar .tools{flex:1;display:flex;justify-content:flex-end;gap:8px}
+  #bar .tools a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);padding:4px 10px;border-radius:4px;font-size:12px;white-space:nowrap}
+  #bar .tools a:hover{background:#F2B705;color:#071C4A;border-color:#F2B705}
+  @media (max-width:640px){ #bar .who span{display:none} #info{min-width:80px} #bar .tools a.pdf{display:none} }
   noscript{display:block;text-align:center;padding:20px}
   noscript a{color:#F2B705}
 </style>
 </head>
 <body>
-<header>
-  <span><b>Decisión Sistémica</b> · Edición especial, diciembre 2026 · Nehemías Ugas</span>
-  <span><a href="Revista_Decision_Sistemica.pdf" download>Descargar PDF</a> <a href="#" id="fs">Pantalla completa</a></span>
-</header>
-<main>
-  <div id="book">
-    <div class="page" data-density="hard"><img src="pages/p-1.jpg" alt="Portada"></div>
-    <div class="page"><img src="pages/p-2.jpg" alt="Página 2"></div>
-    <div class="page"><img src="pages/p-3.jpg" alt="Página 3"></div>
-    <div class="page"><img src="pages/p-4.jpg" alt="Página 4"></div>
-    <div class="page"><img src="pages/p-5.jpg" alt="Página 5"></div>
-    <div class="page"><img src="pages/p-6.jpg" alt="Página 6"></div>
-    <div class="page"><img src="pages/p-7.jpg" alt="Página 7"></div>
-    <div class="page" data-density="hard"><img src="pages/p-8.jpg" alt="Página 8"></div>
+<div id="area"><div id="stage"><div id="book"></div></div></div>
+<div id="bar">
+  <div class="who">Nehemías Ugas <span>· Decisión Sistémica, edición especial</span></div>
+  <div class="nav">
+    <button id="prev" aria-label="Página anterior">◀</button>
+    <span id="info">Portada</span>
+    <button id="next" aria-label="Página siguiente">▶</button>
   </div>
-</main>
+  <div class="tools"><a class="pdf" href="Revista_Decision_Sistemica.pdf" download>PDF</a><a href="#" id="fs">Pantalla completa</a></div>
+</div>
 <noscript>Activa JavaScript para ver la revista como libro, o <a href="Revista_Decision_Sistemica.pdf">abre el PDF</a>.</noscript>
-<div class="hint">Pasa la página arrastrando una esquina, con las flechas del teclado o con los botones.</div>
-<footer>
-  <button id="prev">◀ Anterior</button>
-  <span id="info">Portada</span>
-  <button id="next">Siguiente ▶</button>
-</footer>
 <script src="page-flip.browser.js"></script>
 <script>
 (function(){
-  var W=595, H=794; // proporción de cada página
-  var area=document.querySelector('main');
-  function fit(){
-    var aw=area.clientWidth-24, ah=area.clientHeight-8;
-    var portrait=aw<760;
-    var bookW=portrait?W:W*2;
-    var s=Math.min(aw/bookW, ah/H);
-    return {w:Math.floor(W*s), h:Math.floor(H*s)};
-  }
-  var d=fit();
-  var bk=document.getElementById('book');
-  var land=area.clientWidth-24>=760;
-  bk.style.width=(land?d.w*2:d.w)+'px'; bk.style.height=d.h+'px';
-  var flip=new St.PageFlip(document.getElementById('book'),{
-    width:d.w, height:d.h, size:'fixed', minWidth:200, maxWidth:1200, minHeight:260, maxHeight:1600,
-    showCover:true, maxShadowOpacity:.45, mobileScrollSupport:false, usePortrait:true,
-    flippingTime:700, drawShadow:true, autoSize:false
-  });
-  flip.loadFromHTML(document.querySelectorAll('.page'));
-  var total=flip.getPageCount();
+  var N=8, W=595, H=794, MIN_LAND=720;
+  var area=document.getElementById('area'), stage=document.getElementById('stage');
   var info=document.getElementById('info'), prev=document.getElementById('prev'), next=document.getElementById('next');
-  function upd(){
-    var i=flip.getCurrentPageIndex(); // 0-based, página izquierda
-    var txt;
-    if(flip.getOrientation()==='portrait'){ txt=(i===0?'Portada':'Página '+(i+1))+' de '+total; }
-    else if(i===0) txt='Portada';
-    else if(i>=total-1) txt='Página '+total+' de '+total;
-    else txt='Páginas '+(i+1)+'–'+(i+2)+' de '+total;
-    info.textContent=txt;
-    prev.disabled=i===0; next.disabled=i>=total-1;
+  var flip=null, pw=0, ph=0, landscape=true, busy=false;
+
+  function size(){
+    var aw=area.clientWidth, ah=area.clientHeight;
+    var land=aw>=MIN_LAND;
+    var s=Math.min(aw/(land?2*W:W), ah/H);
+    return {land:land, w:Math.floor(W*s), h:Math.floor(H*s)};
   }
-  flip.on('flip',upd); flip.on('changeOrientation',upd); upd();
-  prev.onclick=function(){flip.flipPrev()}; next.onclick=function(){flip.flipNext()};
+  function makeBook(){
+    var old=document.getElementById('book'); if(old) old.remove();
+    var b=document.createElement('div'); b.id='book'; stage.appendChild(b);
+    for(var i=1;i<=N;i++){
+      var d=document.createElement('div'); d.className='page';
+      if(i===1||i===N) d.setAttribute('data-density','hard');
+      var im=document.createElement('img'); im.src='pages/p-'+i+'.jpg'; im.alt=(i===1?'Portada':'Página '+i); im.draggable=false;
+      d.appendChild(im); b.appendChild(d);
+    }
+    return b;
+  }
+  function shiftFor(index){
+    if(!landscape) return 0;
+    if(index<=0) return -pw/2;          // portada sola: centrada
+    if(index>=N-1) return pw/2;         // contraportada sola: centrada
+    return 0;                           // libro abierto
+  }
+  function setShift(index){
+    stage.style.transform='translate('+(-50)+'%,-50%) translateX('+shiftFor(index)+'px)';
+  }
+  function label(i){
+    if(!landscape) return (i===0?'Portada':'Página '+(i+1))+' · '+N;
+    if(i===0) return 'Portada';
+    if(i>=N-1) return 'Página '+N+' de '+N;
+    return 'Páginas '+(i+1)+'–'+(i+2)+' de '+N;
+  }
+  function upd(){
+    var i=flip.getCurrentPageIndex();
+    info.textContent=label(i);
+    prev.disabled=i===0; next.disabled=i>=N-1;
+    setShift(i);
+  }
+  function build(start){
+    if(flip){ try{flip.destroy();}catch(e){} flip=null; }
+    var d=size(); pw=d.w; ph=d.h; landscape=d.land;
+    var b=makeBook();
+    stage.style.width=(landscape?pw*2:pw)+'px'; stage.style.height=ph+'px';
+    stage.style.transition='none'; setShift(start||0); void stage.offsetWidth; stage.style.transition='';
+    flip=new St.PageFlip(b,{
+      width:pw, height:ph, size:'fixed', showCover:true, usePortrait:true, autoSize:false,
+      maxShadowOpacity:.45, mobileScrollSupport:false, flippingTime:700, drawShadow:true,
+      minWidth:100, maxWidth:3000, minHeight:100, maxHeight:3000
+    });
+    flip.loadFromHTML(b.querySelectorAll('.page'));
+    if(start) flip.turnToPage(start);
+    flip.on('flip',upd); flip.on('changeOrientation',upd);
+    // mueve la revista al arrancar el gesto, no al terminar
+    flip.on('changeState',function(e){
+      if(e.data==='flipping'||e.data==='user_fold'){ /* el destino se conoce en 'flip' o en los botones */ }
+    });
+    upd();
+  }
+  function go(dir){
+    var i=flip.getCurrentPageIndex();
+    var target;
+    if(landscape){
+      if(dir>0) target=(i===0)?1:Math.min(i+2,N-1);
+      else target=(i<=1)?0:Math.max(i-2,0);
+    } else target=Math.max(0,Math.min(N-1,i+dir));
+    setShift(target);                       // empieza a centrar/expandir ya
+    if(dir>0) flip.flipNext(); else flip.flipPrev();
+  }
+  prev.onclick=function(){go(-1)}; next.onclick=function(){go(1)};
   document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight')flip.flipNext(); if(e.key==='ArrowLeft')flip.flipPrev();
+    if(e.key==='ArrowRight'||e.key==='PageDown') go(1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp') go(-1);
+    else if(e.key==='f'||e.key==='F') toggleFs();
   });
-  document.getElementById('fs').onclick=function(e){e.preventDefault();
-    var el=document.documentElement; (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);};
-  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){location.reload()},350)});
+  function toggleFs(){
+    var el=document.documentElement;
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    } else {
+      (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
+    }
+  }
+  document.getElementById('fs').onclick=function(e){e.preventDefault();toggleFs();};
+
+  // Cambio de tamaño (incluye entrar o salir de pantalla completa): se reconstruye
+  // el libro SIN recargar la página, para que no se salga de pantalla completa.
+  var t, lastW=0, lastH=0;
+  function onResize(){
+    clearTimeout(t);
+    t=setTimeout(function(){
+      var aw=area.clientWidth, ah=area.clientHeight;
+      if(Math.abs(aw-lastW)<4 && Math.abs(ah-lastH)<4) return;
+      lastW=aw; lastH=ah;
+      var i=flip?flip.getCurrentPageIndex():0;
+      build(i);
+    },200);
+  }
+  window.addEventListener('resize',onResize);
+  document.addEventListener('fullscreenchange',onResize);
+  lastW=area.clientWidth; lastH=area.clientHeight;
+  build(0);
 })();
 </script>
 </body>
